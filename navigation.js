@@ -4,6 +4,7 @@ const pages = {
   "Line Graph": "Line_Graph.html",
   "Table": "Table.html",
   "Pie Chart": "Pie_chart.html",
+  "Compare Graph": "Compare.html",
   "Task-2": "Task-2.html"
 };
 
@@ -33,6 +34,16 @@ if (studio) {
 } else if (window === parent) {
   location.replace('index.html#' + location.pathname.split('/').pop());
 } else {
+  if (location.hash === '#compare-data' && document.querySelector('#pick')) {
+    const lines=document.body.innerText.split('\n').filter(t=>t.includes('['));
+    const selector=document.querySelector('#pick');
+    const examples=Array.from(selector.options,(op,i)=>{
+      selector.selectedIndex=i;
+      selector.dispatchEvent(new Event('change'));
+      return [op.text,...Array.from(document.querySelectorAll('#final p'),p=>p.innerHTML)];
+    });
+    parent.postMessage({templates:[lines[0],lines.slice(1).join(' ')],examples},'*');
+  }
   const style = document.createElement('style');
   style.textContent = `
     @media screen{header{position:sticky;top:0;z-index:1000}}
@@ -41,8 +52,8 @@ if (studio) {
     header .switcher button{background:transparent;color:white;border:0;padding:9px clamp(5px,.65vw,12px);font-size:clamp(12px,1.1vw,16px);white-space:nowrap;border-radius:7px}
     header .switcher button:not([aria-current]):hover{background:#ffffff22}
     header .switcher [aria-current]{background:#74e3c3;color:#112e40}
-    @media(max-width:1430px){header .switcher{order:2;width:100%}header>div.row{padding:10px 0}}
-    @media(max-width:600px){header>div.row{justify-content:center;gap:5px}header .brand{width:100%;text-align:center}header button{font-size:12px;padding:7px}header .switcher{flex-wrap:wrap}}
+    @media(max-width:1570px){header .switcher{order:2;width:100%}header>div.row{padding:10px 0}}
+    @media(max-width:675px){header>div.row{justify-content:center;gap:5px}header .brand{width:100%;text-align:center}header button{font-size:12px;padding:7px}header .switcher{flex-wrap:wrap}}
   `;
   document.head.append(style);
   const menu = document.createElement('div');
