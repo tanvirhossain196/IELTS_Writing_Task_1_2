@@ -4,12 +4,13 @@ const pages = {
   "Line Graph": "Line_Graph.html",
   "Table": "Table.html",
   "Pie Chart": "Pie_chart.html",
+  "Process Diagram": "Process_Diagram.html",
   "Compare Graph": "Compare.html",
   "Task-2": "Task-2.html"
 };
 
 const studio = document.getElementById('studio');
-const essays = ["Task-2.html", "Task-2-Discussion.html", "Task-2-Advantages.html", "Task-2-Problem.html"];
+const essays = ["Task-2.html", "Task-2-Discussion.html", "Task-2-Advantages.html", "Task-2-Problem.html", "Compare-Essays.html"];
 const files = [...Object.values(pages),...essays.slice(1)];
 if (studio) {
   function syncScreen() {
@@ -42,18 +43,18 @@ if (studio) {
       selector.dispatchEvent(new Event('change'));
       return [op.text,...Array.from(document.querySelectorAll('#final p'),p=>p.innerHTML)];
     });
-    parent.postMessage({templates:[lines[0],lines.slice(1).join(' ')],examples},'*');
+    parent.postMessage({templates:document.querySelector('#compare section:first-child') && location.pathname.endsWith('Process_Diagram.html') ? Array.from(document.querySelectorAll('#compare section:first-child p'),p=>p.textContent) : [lines[0],lines.slice(1).join(' ')],examples},'*');
   }
   const style = document.createElement('style');
   style.textContent = `
     @media screen{header{position:sticky;top:0;z-index:1000}}
     header .brand{font-size:clamp(18px,1.55vw,24px)}
-    header .switcher{display:flex;justify-content:center;gap:2px;margin-right:auto}
+    header .switcher{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-right:auto}
     header .switcher button{background:transparent;color:white;border:0;padding:9px clamp(5px,.65vw,12px);font-size:clamp(12px,1.1vw,16px);white-space:nowrap;border-radius:7px}
     header .switcher button:not([aria-current]):hover{background:#ffffff22}
     header .switcher [aria-current]{background:#74e3c3;color:#112e40}
     @media(max-width:1570px){header .switcher{order:2;width:100%}header>div.row{padding:10px 0}}
-    @media(max-width:675px){header>div.row{justify-content:center;gap:5px}header .brand{width:100%;text-align:center}header button{font-size:12px;padding:7px}header .switcher{flex-wrap:wrap}}
+    @media(max-width:820px){header>div.row{justify-content:center;gap:5px}header .brand{width:100%;text-align:center}header button{font-size:12px;padding:7px}header .switcher{flex-wrap:wrap}}
   `;
   document.head.append(style);
   const menu = document.createElement('div');

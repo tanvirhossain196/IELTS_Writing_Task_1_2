@@ -242,6 +242,12 @@ main>:is(h2,section){scroll-margin-top:calc(var(--bar) + 66px)}
    other.append(link);
    sidebar.append(other);
  }
+ const compare=document.createElement('button');
+ compare.textContent='Compare Essays';
+ compare.style.cssText='background:#15384f;color:white;text-align:center;margin-bottom:8px';
+ compare.onclick=()=>parent.postMessage('Compare-Essays.html','*');
+ sidebar.prepend(compare);
+ essay.add(new Option('Compare Essays','Compare-Essays.html'));
  essay.onchange=()=>parent.postMessage(essay.value,'*');
  part.onchange=()=>jump(part.value);
  function track(){
@@ -254,6 +260,15 @@ main>:is(h2,section){scroll-margin-top:calc(var(--bar) + 66px)}
 })();
 </script>
 <script>
+if(location.hash==='#essay-data'){
+ const groups=Array.from(document.querySelectorAll('main h2'),heading=>{
+   const lines=[];
+   for(let node=heading.nextElementSibling;node?.matches('article');node=node.nextElementSibling)
+     lines.push(node.querySelector('.en').innerHTML);
+   return lines;
+ });
+ parent.postMessage({groups},'*');
+}
 const root=document.documentElement;
 new ResizeObserver(([entry])=>root.style.setProperty('--bar',entry.target.offsetHeight+'px')).observe(document.querySelector('header'));
 let scale=100;

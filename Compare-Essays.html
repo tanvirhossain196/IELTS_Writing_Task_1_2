@@ -1,0 +1,133 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare Essays | Task-2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:#17354b;font:17px/1.62 "Segoe UI",Arial,"Noto Sans Bengali",sans-serif}
+header{background:#112e40;color:white}.row,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 1.5%}.brand{margin-right:auto;font-weight:bold}
+button,select{font:600 15px "Segoe UI",Arial,sans-serif;padding:10px 13px;border:none;border-radius:8px;color:#17354b;background:white;cursor:pointer}
+nav{position:sticky;top:var(--bar);background:#edf3f6;z-index:2}
+nav button:hover{background:#d6e6eb}nav button[aria-pressed=true]{background:#086f68;color:white}
+select{margin-left:auto;width:180px}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:97%;margin:0 auto 35px}
+article{background:white;border-radius:14px;box-shadow:0 3px 14px #1635480d;padding:15px;overflow-wrap:anywhere}
+h2{font-size:1.08em;line-height:1.35;color:var(--tone);margin:0 0 10px;min-height:2.7em}
+.cue{background:color-mix(in srgb,var(--tone) 8%,white);color:var(--tone);padding:12px;border-radius:9px;font-weight:600}
+ol{margin:0;padding-left:1.45em}li{margin:1em 0}li::marker{color:var(--tone);font-weight:700}
+mark{color:#08643b;background:#ddf7e9;border-radius:4px;padding:0 3px}.blank{display:inline-block;width:4em;height:1.1em;border-bottom:2px dashed #168653}
+summary{cursor:pointer;color:var(--tone);font-weight:600}details{margin:15px 0}p{margin:6px 0}
+.guide{grid-column:1/-1;padding:14px 18px;background:#15394f;color:white;border-radius:12px}
+article>button{background:#eef4f7;color:#24516b}
+@media(max-width:1150px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav button,select{font-size:13px;padding:8px 5px}select{width:130px}nav{gap:4px}}
+@media(max-width:600px){main{grid-template-columns:1fr}h2{min-height:0}nav button{flex:auto}select{width:45%}.row{justify-content:center}}
+@media(max-height:520px){nav{position:static}}
+details.guide{margin:0}.guide summary{color:white}
+#practice{float:right;margin:0 0 6px 14px;background:#86efcf}
+.lesson h3{font-size:1em;color:var(--tone);margin:12px 0 0}
+.lesson details{margin:6px 0;padding:8px;background:#f4f7fa;border-radius:8px}
+.lesson summary{font-size:.94em}
+.lesson span{display:block;color:#18354b;font-weight:600;margin-left:1em}
+.practice .lesson details:not([open]) span{display:none}
+.lesson p{padding:6px;background:white;border-radius:6px}
+@supports(grid-template-rows:subgrid){
+.memory article{display:grid;grid-row:span 8;grid-template-rows:subgrid;align-items:start}
+.lesson{display:contents}.memory h2{margin:0;min-height:0}
+}
+</style>
+<header><div class=row><div class=brand>Compare Essays</div><button id=sm>A−</button><button id=lg>A+</button><button id=full>⛶ Full screen</button></div></header>
+<nav><button>Introduction</button><button>Body 1</button><button>Body 2</button><button>Conclusion</button><button>মনে রাখার কৌশল</button><select aria-label="Open essay"><option value="">Open essay…</option></select></nav>
+<main></main>
+<script src="navigation.js"></script>
+<script>
+const library=[["Task-2.html", "Opinion Essay", [["It is often argued that <mark>সরকারের উচিত plastic bag পুরোপুরি নিষিদ্ধ করা</mark>.", "This issue is important because it has a direct impact on <mark>পরিবেশ, বন্যপ্রাণী আর শহরের মানুষ</mark>, and it is therefore worth considering carefully.", "While some people may see the matter differently, I <mark>completely agree</mark>  with this view for two main reasons: <mark>plastic bag নষ্ট হতে শত শত বছর লাগে</mark> and <mark>plastic bag ড্রেন বন্ধ করে বন্যা তৈরি করে</mark>."], ["The main reason why I hold this view is that <mark>plastic অনেক বছর পরিবেশে থেকে যায়</mark>.", "This is largely due to the fact that <mark>এটা কাগজের মতো প্রাকৃতিকভাবে পচে না</mark>, which in turn means that <mark>নদী আর সমুদ্র দূষিত হয়ে যায়</mark>.", "To put it another way, if <mark>সমুদ্রের কোনো প্রাণী একটা plastic bag গিলে ফেলে</mark>, it is very likely that <mark>প্রাণীটা অসুস্থ হতে পারে, এমনকি মারাও যেতে পারে</mark>.", "A clear example of this can be seen in <mark>রুয়ান্ডা</mark>, where <mark>২০০৮ সাল থেকে plastic bag নিষিদ্ধ, আর শহরগুলো অনেক পরিষ্কার</mark>.", "Cases like this are by no means unusual, which is why I consider this to be a strong argument in support of my position."], ["Another equally important reason is that <mark>plastic আবর্জনা শহরের পানি নিষ্কাশন ব্যবস্থা নষ্ট করে</mark>.", "What makes this point particularly significant is that <mark>বৃষ্টির পানি বের হতে না পারলে রাস্তা পানির নিচে চলে যায়</mark>.", "Admittedly, some people claim that <mark>plastic bag সস্তা আর ব্যবহার করা সহজ</mark>, and at first glance this argument may appear convincing.", "However, on closer inspection, it overlooks the fact that <mark>কাপড় আর পাটের ব্যাগ অনেকবার ব্যবহার করা যায়</mark>.", "The case of <mark>বাংলাদেশ</mark> illustrates this well, as <mark>বন্যার সময় ড্রেন বন্ধ করার কারণে ২০০২ সালে polythene bag নিষিদ্ধ করা হয়</mark>.", "It is for this reason that I firmly believe the argument against my position is considerably weaker than it first appears."], ["In conclusion, although it is true that <mark>plastic bag কেনাকাটা সহজ করে</mark>, I remain convinced that <mark>plastic bag পুরোপুরি নিষিদ্ধ করা উচিত</mark>.", "My view is based mainly on the fact that <mark>এগুলো বহু বছর পরিবেশ দূষিত করে</mark> and that <mark>এগুলো শহরে বন্যা তৈরি করে</mark>.", "If these points are taken into account, I believe that <mark>ভবিষ্যৎ প্রজন্ম</mark> will be in a much better position to <mark>আরও পরিষ্কার আর নিরাপদ পরিবেশে বাস করতে</mark> in the future."]]], ["Task-2-Discussion.html", "Discussion Essay", [["People often hold different views about whether <mark>খুব ছোট বয়সেই বাচ্চাদের স্কুল শুরু করা উচিত</mark> or whether <mark>সাত বা তার বেশি বয়সে নিয়মিত পড়াশোনা শুরু করা উচিত</mark>.", "This issue is important because it has a direct impact on <mark>ছোট বাচ্চা আর তাদের বাবা-মা</mark>, and both sides present reasonable arguments that deserve careful consideration.", "Having considered both perspectives, I believe that <mark>বাচ্চাদের সাত বছরের দিকে স্কুল শুরু করা উচিত</mark>, mainly because <mark>ছোট বাচ্চারা খেলার মাধ্যমে সবচেয়ে ভালো শেখে</mark>."], ["On the one hand, there are understandable reasons why some people believe that <mark>আগে শুরু করলে বাচ্চারা এগিয়ে থাকে</mark>.", "The most common argument is that <mark>তারা তাড়াতাড়ি পড়া আর সংখ্যা শেখে</mark>, which means that <mark>পরের পরীক্ষাগুলোতে তারা ভালো করতে পারে</mark>.", "To give a simple example, <mark>চার বছরের একটা বাচ্চা স্কুলে বর্ণমালা শিখে ফেলতে পারে</mark>.", "It is easy to see why, in such cases, supporters of this view consider it to be the better option.", "Nevertheless, this argument does not take into account the fact that <mark>ছোট বয়সের চাপ বাচ্চাদের পড়াশোনা অপছন্দ করাতে পারে</mark>, which is a significant weakness."], ["On the other hand, I am more persuaded by the argument that <mark>সাত বছরের দিকে নিয়মিত পড়াশোনা শুরু হওয়া উচিত</mark>.", "The main reason is that <mark>ছোট বাচ্চাদের খেলা আর বেড়ে ওঠার সময় দরকার</mark>, and this is a point that supporters of the opposing view often overlook.", "To put it another way, if <mark>একটা বাচ্চা ছোটবেলাটা খেলে আর চারপাশ দেখে কাটায়</mark>, it is very likely that <mark>সে পরে শেখার জন্য বেশি প্রস্তুত থাকবে</mark>.", "A good illustration of this is <mark>ফিনল্যান্ড</mark>, where <mark>বাচ্চারা সাত বছর বয়সে স্কুল শুরু করে</mark>.", "As a result, <mark>শিক্ষার্থীরা স্কুল উপভোগ করে আর তবুও ভালো শেখে</mark>, which is why I consider this view to be more convincing than the alternative."], ["In conclusion, although there are valid arguments on both sides of this debate, I believe that <mark>বাচ্চাদের সাত বছরের দিকে স্কুল শুরু করা উচিত</mark>.", "While it is true that <mark>আগে শুরু করলে মৌলিক skill তাড়াতাড়ি শেখা যায়</mark>, it seems clear that <mark>দেরিতে শুরু করলে শেখার প্রতি ভালোবাসা টিকে থাকে</mark>, and this is likely to benefit <mark>ছোট বাচ্চারা</mark> in the long term.", "Overall, the benefits of this approach seem to be both greater and more lasting."]]], ["Task-2-Advantages.html", "Advantages & Disadvantages Essay", [["In recent years, it has become increasingly common for <mark>তরুণরা</mark> to <mark>বিদেশের university-তে পড়া</mark>.", "This development has had a noticeable impact on <mark>শিক্ষার্থী, তাদের পরিবার আর নিজের দেশ</mark>, and it has both supporters and critics.", "Although it has certain drawbacks, such as <mark>বেশি খরচ আর বাড়ির জন্য মন খারাপ</mark>, I believe that its benefits clearly outweigh them.", "This is mainly because <mark>এটা তাদের শিক্ষা আর চাকরির সম্ভাবনা উন্নত করে</mark>."], ["Admittedly, this trend has some negative aspects that should not be ignored.", "The most obvious one is that <mark>বিদেশে পড়া অনেক ব্যয়বহুল</mark>, which can <mark>পরিবারের উপর চাপ তৈরি করা</mark>.", "This is particularly true for <mark>গরিব দেশের শিক্ষার্থীরা</mark>, who <mark>স্থানীয় শিক্ষার্থীদের চেয়ে অনেক বেশি fee দেয়</mark>.", "A further concern is that <mark>অনেক শিক্ষার্থী নতুন সংস্কৃৃতিতে একা বোধ করে</mark>, which may <mark>তাদের মানসিকভাবে কষ্ট দিতে পারে</mark>.", "However, these problems are often manageable, since <mark>scholarship আর শিক্ষার্থী সহায়তা সহজেই পাওয়া যায়</mark>."], ["Despite these drawbacks, the advantages of this trend are far more significant.", "First and foremost, <mark>শিক্ষার্থীরা উন্নত মানের শিক্ষা পায়</mark>.", "This is particularly important because <mark>সেরা university-তে আধুনিক সুবিধা আর অভিজ্ঞ শিক্ষক থাকে</mark>, which means that <mark>graduate-রা ভালো চাকরির জন্য প্রতিযোগিতা করতে পারে</mark>.", "For instance, <mark>বিদেশে পড়া অনেক engineer এখন নিজের দেশে কাজ করেন</mark>, which clearly demonstrates how valuable this can be.", "Another key benefit is that <mark>তারা নতুন ভাষা আর সংস্কৃৃতি শেখে</mark>.", "To put it another way, if <mark>একজন শিক্ষার্থী কয়েক বছর বিদেশে থাকে</mark>, it is very likely that <mark>সে আরও স্বাধীন আর আত্মবিশ্বাসী হবে</mark>.", "Unlike the disadvantages mentioned above, which are mostly short-term, these benefits are long-lasting and affect society as a whole."], ["In conclusion, although <mark>বিদেশে পড়াশোনা</mark> may lead to <mark>টাকার চাপ</mark>, I firmly believe that its benefits outweigh its drawbacks.", "This is mainly because <mark>এটা ভালো শিক্ষা দেয়</mark> and <mark>এটা ভাষা আর জীবনের skill তৈরি করে</mark>.", "Both of which are likely to have a positive effect on <mark>তরুণরা আর তাদের দেশ</mark> for many years to come.", "For this reason, I believe that this trend should be welcomed rather than resisted."]]], ["Task-2-Problem.html", "Problem & Solution Essay", [["In many parts of the world, <mark>সমুদ্রে plastic দূষণ</mark> has become a serious concern.", "This issue has a direct impact on <mark>সামুদ্রিক প্রাণী আর উপকূলের মানুষ</mark>, and if it is not addressed, it is likely to become even more serious in the future.", "In my view, this is mainly because <mark>মানুষ অনেক বেশি একবার ব্যবহারের plastic ব্যবহার করে</mark> and <mark>অনেক দেশে বর্জ্য সংগ্রহ ব্যবস্থা দুর্বল</mark>, but there are several practical measures that could be taken to tackle it."], ["There are two main reasons behind this problem.", "The first is that <mark>একবার ব্যবহারের plastic সব জায়গায় ব্যবহার হয়</mark>.", "This is largely due to the fact that <mark>plastic ব্যাগ আর বোতল খুব সস্তা আর সুবিধাজনক</mark>, which means that <mark>অল্প সময় ব্যবহারের পর বিপুল পরিমাণ ফেলে দেওয়া হয়</mark>.", "For example, in <mark>প্রশান্ত মহাসাগর</mark>, <mark>Great Pacific Garbage Patch নামে plastic-এর বিশাল এলাকা তৈরি হয়েছে</mark>, which shows how serious this issue can be.", "The second reason is that <mark>অনেক জায়গায় বর্জ্য ঠিকমতো সংগ্রহ হয় না</mark>.", "When <mark>ময়লা নদীর পাশে বা খোলা জায়গায় ফেলা হয়</mark>, <mark>plastic সরাসরি সমুদ্রে চলে যায়</mark>, and this only makes the situation worse."], ["Fortunately, there are several steps that could be taken to address this issue effectively.", "The most effective solution would be for <mark>সরকার</mark> to <mark>একবার ব্যবহারের plastic ব্যাগ আর straw নিষিদ্ধ করা</mark>.", "This would directly tackle the first cause, since <mark>এতে ফেলে দেওয়া plastic-এর পরিমাণ কমবে</mark>.", "For instance, if <mark>বাংলাদেশ ২০০২ সালে পাতলা plastic ব্যাগ নিষিদ্ধ করেছিল</mark>, <mark>ড্রেন আর নদীতে plastic কম জমত</mark>.", "Another useful step would be for <mark>স্থানীয় কাউন্সিল</mark> to <mark>ভালো বর্জ্য সংগ্রহ আর recycling ব্যবস্থা তৈরি করা</mark>, which would help to <mark>plastic-কে সমুদ্রে পৌঁছানো থেকে আটকানো</mark>.", "If these two measures were introduced together, the problem would be reduced significantly, and its negative effects would become far less serious."], ["In conclusion, this problem has arisen mainly because <mark>মানুষ খুব বেশি plastic ব্যবহার করে</mark> and <mark>বর্জ্য ব্যবস্থাপনা দুর্বল</mark>.", "However, it can be addressed effectively if <mark>সরকার আর স্থানীয় কাউন্সিল</mark> take steps to <mark>একবার ব্যবহারের plastic কমানো</mark> and <mark>বর্জ্য সংগ্রহ উন্নত করা</mark>.", "Only then will <mark>সামুদ্রিক প্রাণী আর ভবিষ্যৎ প্রজন্ম</mark> be able to <mark>পরিষ্কার সমুদ্র উপভোগ করা</mark>.", "Without such action, the situation is likely to deteriorate even further."]]]];
+const tips=[
+['মত কী? কেন?','বিষয় → প্রভাব → নিজের মত ও দুই কারণ','প্রথম কারণ → ব্যাখ্যা → উদাহরণ → মতের সমর্থন','দ্বিতীয় কারণ → আপত্তি → জবাব → উদাহরণ','বিপক্ষের কথা মেনে নিজের মত → দুই কারণ → ভবিষ্যৎ ফল','প্লাস্টিক ব্যাগ নিষিদ্ধ করার পক্ষে তুমি। প্রথমে সমুদ্রের ক্ষতি, পরে ড্রেন আটকে যাওয়ার কথা বলো। কেউ বলল ব্যাগ সস্তা। তোমার জবাব কী?','কাপড়ের ব্যাগ বারবার ব্যবহার করা যায়। এই জবাবটা দ্বিতীয় কারণের পরে বসাও।'],
+['দুই পক্ষ, শেষে আমার পছন্দ','দুই মত → প্রভাব → কোন দিকে ঝুঁকছ ও কেন','প্রথম পক্ষ → যুক্তি → উদাহরণ → সীমাবদ্ধতা','দ্বিতীয় পক্ষ → নিজের যুক্তি → উদাহরণ → কেন বেশি গ্রহণযোগ্য','দুই পক্ষের যুক্তি স্বীকার → নিজের পছন্দ → দীর্ঘমেয়াদি লাভ','খুব ছোট বয়সে স্কুল শুরু করা আর সাত বছর বয়সে শুরু করা নিয়ে দুই মত। দ্বিতীয়টি সমর্থন করলে কোন যুক্তি আগে লিখবে?','প্রথমে আগে স্কুল শুরু করলে পড়া ও সংখ্যা শেখার সুবিধা বোঝাও। তারপর খেলার মাধ্যমে শেখার গুরুত্ব ও ফিনল্যান্ডের উদাহরণ দিয়ে দ্বিতীয় মতটি সমর্থন করো।'],
+['আগে খরচ, পরে লাভ','প্রবণতা → প্রভাব → কোন দিক ভারী ও কেন','দুই অসুবিধা → কাদের সমস্যা → কীভাবে কমানো যায়','দুই সুবিধা → উদাহরণ → কেন সুবিধা বেশি স্থায়ী','অসুবিধা স্বীকার → দুই সুবিধা → কার লাভ → চূড়ান্ত মত','বিদেশে পড়ার খরচ বেশি, কিন্তু ভালো শিক্ষা ও ভাষার দক্ষতা মেলে। দাঁড়িপাল্লার কোন পাশে কী রাখবে?','এক পাশে খরচ ও মানিয়ে নেওয়ার সমস্যা। অন্য পাশে শিক্ষা ও ভাষার দক্ষতা। কেন দীর্ঘমেয়াদি লাভ বেশি, তা বোঝাও।'],
+['কারণ আর সমাধান জোড়ায় জোড়ায়','সমস্যা → ক্ষতি → দুই কারণ ও সমাধানের ইঙ্গিত','কারণ ১ → উদাহরণ → কারণ ২ → ফল','সমাধান ১ → কীভাবে কাজ করে → সমাধান ২ → যৌথ ফল','কারণ → সমাধান → উপকার → ব্যবস্থা না নিলে ঝুঁকি','সমুদ্রে প্লাস্টিক বাড়ছে। একবার ব্যবহারযোগ্য পণ্য আর দুর্বল বর্জ্য ব্যবস্থাপনার জন্য আলাদা কী ব্যবস্থা নেবে?','প্রথমটির জন্য পুনর্ব্যবহারযোগ্য পণ্য চালু করো। দ্বিতীয়টির জন্য বর্জ্য সংগ্রহ উন্নত করো। কারণ যে ক্রমে লিখবে, সমাধানও সেই ক্রমে দাও।']];
+const tabs=[...document.querySelectorAll('nav button')],main=document.querySelector('main'),picker=document.querySelector('select');
+let active=0;
+const patterns=[
+['একটি দাবি → আমার দুই কারণ → নিজের অবস্থান','দাবি|প্রভাব|আমার মত ও দুই কারণ','প্রথম কারণ|কেন ঘটে|যদি এমন হয়|উদাহরণ|কী প্রমাণ হলো','দ্বিতীয় কারণ|কেন গুরুত্বপূর্ণ|আপত্তি মেনে নিই|জবাব দিই|প্রমাণ দিই|আমার যুক্তি জোরালো','আপত্তি সত্ত্বেও আমার মত|দুই কারণ ফিরিয়ে আনি|ভবিষ্যতের ফল'],
+['দুই মত → এক হাত, অন্য হাত → আমার পছন্দ','দুই মত|প্রভাব|দুই দিক ভেবে আমার মত','প্রথম পক্ষ|তাদের যুক্তি|উদাহরণ|কেন যুক্তিসঙ্গত|কী বাদ পড়েছে','দ্বিতীয় পক্ষ|আমার কারণ|যদি এমন হয়|উদাহরণ|কেন এই পক্ষ বেছে নিই','দুই পক্ষ মেনে আমার মত|প্রথমটির গুণ, দ্বিতীয়টির লাভ|দীর্ঘমেয়াদি ফল'],
+['প্রবণতা → আগে ক্ষতি, পরে লাভ → কোনটা বেশি','নতুন প্রবণতা|প্রভাব|অসুবিধা সত্ত্বেও মত|কেন','অসুবিধা স্বীকার|প্রথম অসুবিধা|কার বেশি সমস্যা|আরেকটি সমস্যা|কীভাবে সামলানো যায়','ক্ষতি থেকে লাভে যাই|প্রথম সুবিধা|গুরুত্ব|উদাহরণ|দ্বিতীয় সুবিধা|যদি এমন হয়|ক্ষতির সঙ্গে তুলনা','লাভ বেশি কেন|দুই সুবিধা|কার উপকার|চূড়ান্ত মত'],
+['সমস্যা → দুটি কারণ → দুটি সমাধান → সতর্কতা','সমস্যা|ক্ষতি ও ঝুঁকি|দুই কারণ ও সমাধানের ইঙ্গিত','দুই কারণ ঘোষণা|কারণ এক|ব্যাখ্যা|উদাহরণ|কারণ দুই|কীভাবে ক্ষতি বাড়ে','সমাধান শুরু|কে কী করবে|প্রথম কারণ কীভাবে কমবে|উদাহরণ|দ্বিতীয় ব্যবস্থা|একসঙ্গে নিলে ফল','কারণ দুটো|করণীয়|ব্যবস্থা নিলে লাভ|না নিলে ক্ষতি']
+];
+const differences=[
+'প্রথম বাক্যে কী দেখছ? argued মানে একটি দাবি, different views মানে দুই মত, recent years মানে প্রবণতা, আর serious concern মানে সমস্যা। Opinion ও Discussion-এর দ্বিতীয় বাক্য একইভাবে শুরু হয়। তৃতীয় বাক্যে While আর Having considered দিয়ে দুটোকে আলাদা করো।',
+'Body 1 শুরু করার আগে বলো, “আমার কারণ, ওদের মত, অসুবিধা, নাকি সমস্যার কারণ?” সেই ক্রমে মনে করো The main reason → On the one hand → Admittedly → There are two main reasons।',
+'Body 1 থেকে জোড়া বানাও। The main reason-এর পর Another equally important reason। On the one hand-এর পর On the other hand। Admittedly-এর পর Despite these drawbacks। Two main reasons-এর পর Fortunately।',
+'চারটাতেই In conclusion আছে। তার পরের কথাটা ধরো। Opinion-এ I remain, Discussion-এ both sides, সুবিধা-অসুবিধায় benefits outweigh, আর সমস্যায় this problem। শেষটায় Only then আর Without দিয়ে দুই বিপরীত ফল মনে রাখো।'
+];
+let practice=false;
+function memory(){
+ const box=document.createElement('div');
+ box.className='guide';
+ box.innerHTML='<button id="practice"></button>আগে চারটি রঙের কার্ডে একই অংশের শুরুর শব্দগুলো মিলিয়ে পড়ো। তারপর একটি কার্ড ধরে ওপর থেকে নিচে বলো। বাংলা দেখে ইংরেজি বলার পর প্রতিটি লাইন খুলে পুরো টেমপ্লেট মিলিয়ে নাও।';
+ const toggle=box.querySelector('button');
+ function setMode(){
+  main.classList.toggle('practice',practice);
+  toggle.textContent=practice?'ইংরেজি সূত্র দেখাও':'ইংরেজি ঢেকে বলি';
+  if(practice)main.querySelectorAll('details').forEach(d=>d.open=false);
+ }
+ toggle.onclick=()=>{practice=!practice;setMode()};
+ main.append(box);setMode();
+}
+function learn(card,groups,i){
+ const wrap=document.createElement('div');
+ wrap.className='lesson';
+ groups.forEach((lines,j)=>{
+  const part=document.createElement('section');
+  const labels=patterns[i][j+1].split('|');
+  part.innerHTML='<h3>'+tabs[j].textContent+'</h3>';
+  lines.forEach((line,k)=>{
+   const words=line.split('<mark')[0].trim().split(/\s+/);
+   const cue=j===3&&k===0?['In conclusion, although it is true that …, I remain convinced that','In conclusion, although there are valid arguments on both sides','In conclusion, although … may lead to …, I firmly believe that its benefits outweigh its drawbacks.','In conclusion, this problem has arisen mainly because'][i]:words.slice(0, j===3&&k===0?9:5).join(' ');
+   const d=document.createElement('details');
+   d.innerHTML='<summary>'+(k+1)+'. '+(labels[k]||'পরের বাক্য')+'<span lang="en">'+cue+(cue.endsWith('.')?'':' …')+'</span></summary><p>'+line+'</p>';
+   part.append(d);
+  });
+  wrap.append(part);
+ });
+ card.append(wrap);
+}
+
+function draw(){
+ tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===active));
+ main.replaceChildren();
+ main.classList.toggle('memory',active===4);
+ if(active===4)memory();
+ else {
+  const note=document.createElement('details');note.className='guide difference';
+  note.innerHTML='<summary>'+tabs[active].textContent+' কীভাবে আলাদা করে মনে রাখব?</summary><p>'+differences[active]+'</p>';
+  main.append(note);
+ }
+ library.forEach(([file,name,groups],i)=>{
+ const card=document.createElement('article'),tip=tips[i];
+ card.style.setProperty('--tone',['#076b65','#514094','#92460e','#215a9a'][i]);
+ card.innerHTML='<h2>'+name+'</h2><div class="cue">'+(active===4?patterns[i][0]:tip[active+1])+'</div>';
+ if(active===4){
+ learn(card,groups,i);
+ const review=document.createElement('details');
+ review.innerHTML='<summary>উদাহরণ দিয়ে নিজেকে যাচাই করো</summary><p>'+tip[5]+'</p><details><summary>উত্তর দেখো</summary>'+tip[6]+'</details>';
+ card.append(review);
+ }else{
+ card.innerHTML+='<ol>'+groups[active].map(line=>'<li>'+line+'</li>').join('')+'</ol>';
+ }
+ const open=document.createElement('button');open.textContent='Open essay →';open.onclick=()=>parent.postMessage(file,'*');card.append(open);main.append(card);
+ });
+}
+tabs.forEach((t,i)=>t.onclick=()=>{active=i;draw();scrollTo(0,0)});
+picker.onchange=()=>{if(picker.value)parent.postMessage(picker.value,'*')};
+library.forEach(([file,name],i)=>{
+ picker.add(new Option(name,file));
+ const frame=document.createElement('iframe');frame.hidden=true;frame.src=file+'#essay-data';
+ function receive(e){
+ if(e.source!==frame.contentWindow||e.data?.groups?.length!==4)return;
+ if(e.data.groups.every(g=>g.length)&&JSON.stringify(e.data.groups)!==JSON.stringify(library[i][2])){library[i][2]=e.data.groups;draw()}
+ frame.remove();removeEventListener('message',receive);
+ }
+ addEventListener('message',receive);document.body.append(frame);
+});
+new ResizeObserver(([e])=>document.body.style.setProperty('--bar',e.target.offsetHeight+'px')).observe(document.querySelector('header'));
+for(const [id,delta] of [['sm',-1],['lg',1]])document.getElementById(id).onclick=()=>main.style.fontSize=Math.max(14,Math.min(26,parseFloat(getComputedStyle(main).fontSize)+delta))+'px';
+draw();
+</script></html>
