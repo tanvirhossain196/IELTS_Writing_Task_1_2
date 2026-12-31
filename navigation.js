@@ -68,11 +68,19 @@ if (studio) {
     header .brand{font-size:clamp(15px,1.17vw,22px);flex:none}
     #navOpen,#navPanel:not([open]){display:none}
     #navPanel{position:fixed;inset:0 auto 0 0;margin:0;width:min(320px,88vw);max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;border:none;border-radius:0;background:#132e45;color:white;padding:14px;box-sizing:border-box;white-space:normal}
-    #navPanel::backdrop{background:#07172799}
+    /* Keep the image viewer's sticky white toolbar out of the navigation. */
+    #navPanel > div{position:static;background:transparent;padding:0}
+    #navPanel{transform:translateX(-100%);transition:transform 190ms ease-in}
+    #navPanel::backdrop{background:#07172799;opacity:0;transition:opacity 180ms ease}
+    #navPanel.is-open{transform:translateX(0);transition:transform 260ms cubic-bezier(.2,.8,.25,1)}
+    #navPanel.is-open::backdrop{opacity:1}
+    @media(prefers-reduced-motion:reduce){#navPanel,#navPanel.is-open,#navPanel::backdrop{transition:none}}
     #navPanel[open]{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
     #navPanel .drawerTitle{width:100%;display:flex;justify-content:space-between;align-items:center;font:bold 18px Arial;color:#87ebd5}
     #navPanel .switcher{width:100%;display:grid;grid-template-columns:1fr;gap:2px;border-block:1px solid #ffffff30;padding:10px 0}
     #navPanel button{font:600 15px "Segoe UI",Arial,sans-serif;padding:11px;color:white;background:#ffffff12;border:0;border-radius:8px}
+    #navPanel .drawerTitle button{font:26px/1 Arial;width:44px;height:44px;padding:0;background:#ffffff1a}
+    #navPanel button:focus-visible{outline:2px solid #ffcf75;outline-offset:-2px}
     #navPanel .switcher button{text-align:left;background:transparent}
     #navPanel .switcher [aria-current]{background:#74e3c3;color:#112e40}
     #navPanel button:hover{background:#ffffff26}
@@ -93,11 +101,12 @@ if (studio) {
     button.textContent = name;
     if ((name==='Task-2 (New)' && /Master-(Compare|Learn|Exam)\.html$/.test(location.pathname)) || location.pathname.endsWith('/'+file) || (name==='Task-2' && essays.includes(location.pathname.split('/').pop()))) button.setAttribute('aria-current','page');
     else button.onclick = () => {
+      let target=file;
       if(file==='Graph-Exam.html' && document.querySelector('#pick')){
         const graph=Object.keys(pages).indexOf(menu.querySelector('[aria-current]').textContent);
-        return parent.postMessage(file+'#'+graph+'-'+document.querySelector('#pick').selectedIndex,'*');
+        target=file+'#'+graph+'-'+document.querySelector('#pick').selectedIndex;
       }
-      parent.postMessage(file,'*');
+      closeDrawer().then(()=>parent.postMessage(target,'*'));
     };
     menu.append(button);
   }
@@ -112,12 +121,32 @@ if (studio) {
   const mobile=matchMedia('(max-width: 960px)');
   const current=menu.querySelector('[aria-current]').textContent;
   if(!brand.textContent.trim())brand.textContent=current;
-  opener.onclick=()=>{drawer.showModal();opener.setAttribute('aria-expanded','true')};
-  drawer.onclose=()=>opener.setAttribute('aria-expanded','false');
+  opener.setAttribute('aria-expanded','false');
+  opener.onclick=()=>{
+    drawer.showModal();
+    drawer.scrollTop=0;
+    // Establish the off-screen starting position before sliding in.
+    drawer.getBoundingClientRect();
+    drawer.classList.add('is-open');
+    opener.setAttribute('aria-expanded','true');
+  };
+  async function closeDrawer(){
+    if(!drawer.open || !drawer.classList.contains('is-open'))return;
+    drawer.classList.remove('is-open');
+    const motion=drawer.getAnimations?.().find(a=>a.transitionProperty==='transform');
+    if(motion)await motion.finished.catch(()=>{});
+    if(!drawer.classList.contains('is-open'))drawer.close();
+  }
+  drawer.onclose=()=>{if(!drawer.open)opener.setAttribute('aria-expanded','false')};
+  drawer.oncancel=e=>{e.preventDefault();closeDrawer()};
   drawer.addEventListener('click',e=>{
-    if(e.target.closest('button')||e.clientX>drawer.getBoundingClientRect().right)drawer.close();
+    if(!drawer.classList.contains('is-open'))e.stopImmediatePropagation();
+  },true);
+  drawer.addEventListener('click',e=>{
+    if(e.target.closest('button')||e.clientX>drawer.getBoundingClientRect().right)closeDrawer();
   });
   function arrange(){
+    drawer.classList.remove('is-open');
     drawer.close();
     for(const item of controls)mobile.matches?drawer.append(item):row.insertBefore(item,drawer);
     fit();
