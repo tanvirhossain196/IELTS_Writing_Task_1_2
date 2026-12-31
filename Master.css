@@ -100,3 +100,25 @@ ins{color:#173e88;background:#e0ebff;text-decoration:none;font-weight:700}
  .examIntro{gap:4px}
  .examIntro h1{font-size:1.05em}
 }
+
+body[data-mode=graph] nav button{margin:0;background:#eef4f7;color:#23445a;flex:1}
+body[data-mode=graph] nav button[aria-pressed=true]{background:#086e66;color:white}
+body[data-mode=graph] #controls select{margin:0 auto 0 0;max-width:47%;min-width:0;flex:1}
+body[data-mode=graph] .paper{max-width:1240px}
+body[data-mode=graph] .sheet{overflow-wrap:anywhere}
+.graphGuide{border-top:1px solid #dae6ed;padding-top:12px;margin:12px 0 0}
+.graphGuide summary{font-size:.94em}
+.graphGuide .pairs>div{--tone:#175789;background:#edf5fc}
+.graphGuide .pairs>div+div{--tone:#076453;background:#edf9f5}
+.graphGuide .template,.graphGuide .sample{margin:6px 0;line-height:1.88;font-weight:400}
+.graphGuide .sample :is(b,em){background:#d0f1e5;color:#075c47;font-weight:600;font-style:normal;border-radius:4px}
+.graphGuide .template mark{background:#d8f2e7;font-weight:650}
+@media(max-width:850px){
+ body[data-mode=graph] nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-mode=graph] nav button{padding:7px 1px;font-size:clamp(11px,3.2vw,14px)}
+ body[data-mode=graph] #controls select{flex:1 0 100%;max-width:100%;padding:7px}
+ body[data-mode=graph] #controls button{padding:8px 3px;font-size:clamp(10px,2.9vw,13px)}
+ body[data-mode=graph] .instruction{font-size:.88em}
+}
+.graphGuide .overviewNote{padding:10px 14px;font-size:.9em;background:#fff8e4;border-radius:8px}
+body[data-mode=graph] header .brand span{display:inline}

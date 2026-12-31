@@ -1,6 +1,7 @@
 (()=>{
-const names=['Opinion','Discussion','Advantages & Disadvantages','Problem & Solution'];
-const labels=['Introduction','Body 1','Body 2','Conclusion'];
+const isGraph=document.body.dataset.mode==='graph';
+const names=isGraph?Object.keys(dataset):['Opinion','Discussion','Advantages & Disadvantages','Problem & Solution'];
+const labels=isGraph?['Introduction','Overview','Body 1','Body 2']:['Introduction','Body 1','Body 2','Conclusion'];
 const colors=['#096b63','#584895','#934b1c','#235a92'];
 const cues=[
 ['বিতর্ক|প্রভাব|বিপরীত মত মেনে নিজের মত ও দুই কারণ','বিপক্ষের কথা|প্রথম যুক্তি|কাদের জন্য ও কেন|উদাহরণ|দ্বিতীয় উদ্বেগ|দুটি ব্যবস্থা','নিজের পক্ষে ফিরি|প্রথম কারণ|ব্যাখ্যা|উদাহরণ|দ্বিতীয় কারণ|কখন কী ঘটে|ফল','দুই উদ্বেগ মেনে নিজের মত|দুই লাভ ও উপকারভোগী'],
@@ -16,8 +17,21 @@ const clues=[
 ];
 const $=s=>document.querySelector(s), mode=document.body.dataset.mode,nav=$('nav'),controls=$('#controls'),main=$('main');
 let type=Number(sessionStorageSafe('type'))||0,part=0,format=0,hints=true;
+const graphStart=isGraph && location.hash.match(/^#([0-5])-(\d+)$/);
+if(graphStart){
+ type=Number(graphStart[1]);
+ sessionStorageSafe('type',type);
+ sessionStorageSafe('question-'+type,graphStart[2]);
+}
+if(!names[type])type=0;
 if(mode!=='study')part=Number(sessionStorageSafe('openpart'))%4||0;
-function sessionStorageSafe(k,v){try{if(v!==undefined)sessionStorage.setItem('master-'+k,v);return sessionStorage.getItem('master-'+k)}catch{return null}}
+function sessionStorageSafe(k,v){
+ const name=(isGraph?'graph-':'master-')+k;
+ try{
+  if(v!==undefined)sessionStorage.setItem(name,v);
+  return sessionStorage.getItem(name);
+ }catch{return null}
+}
 function button(host,text,fn,on){
  const b=document.createElement('button');b.textContent=text;b.onclick=fn;
  if(on!==undefined)b.setAttribute('aria-pressed',on);
@@ -34,6 +48,7 @@ function tools(){
   type=i;sessionStorageSafe('type',i);
   if(mode==='compare')go('Task-2-New.html');else{tools();draw()}
  },mode!=='compare'&&type===i));
+ if(isGraph)return;
  const pagesByMode={study:['Templates','Task-2-New.html'],compare:['Compare Essays','Master-Compare.html'],learn:['সহজে শিখি','Master-Learn.html'],exam:['Template Exam','Master-Exam.html']};
  for(const [key,[name,file]] of Object.entries(pagesByMode)){
   if(key==='study'&&mode==='study')continue;
@@ -94,7 +109,7 @@ function learn(a){
 }
 function draw(){
  controls.replaceChildren();main.replaceChildren();main.scrollTop=0;
- if(mode==='exam'){exam();return}
+ if(mode==='exam'||isGraph){exam();return}
  if(mode!=='study')labels.forEach((x,i)=>button(controls,x,()=>{part=i;draw()},part===i));
  if(mode==='study')study(masters[type]);else if(mode==='compare')compare();else learn(masters[type]);
 }
@@ -104,7 +119,7 @@ function keyFor(section){
  const holder=document.createElement('div');
  holder.innerHTML=section.text;
  holder.querySelectorAll('mark').forEach(m=>m.replaceWith('....'));
- return holder.textContent;
+ return isGraph?holder.textContent.replace(/\.{5,}/g,'....'):holder.textContent;
 }
 function tokens(s){
  return (s.normalize('NFKC').replace(/[’‘]/g,"'").match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}]+)*|\.{2,}/gu)||[])
@@ -169,22 +184,53 @@ function feedback(result){
  return panel;
 }
 const drafts=new Map();
+// Use the local studio if a question has been updated since the bundle was made.
+const requestedGraphs=new Set(),questions=new Map();
+if(graphStart)questions.set(type,Number(graphStart[2]));
+function syncExamData(name){
+ if(requestedGraphs.has(name))return;
+ requestedGraphs.add(name);
+ const before=JSON.stringify(dataset[name]);
+ refreshGraph(name,()=>{
+  if(names[type]===name && before!==JSON.stringify(dataset[name]) &&
+     !main.querySelector('textarea:focus,.feedback,details[open]'))draw();
+ });
+}
 function exam(){
- const a=masters[type],full=part===4;
- [...labels,'Full Essay'].forEach((label,i)=>button(controls,label,()=>{if(part!==i){part=i;draw()}},i===part));
+ const full=part===4,fullLabel=isGraph?'Full Report':'Full Essay';
+ const checkLabel=full?(isGraph?'Check full report':'Check full essay'):'Check answer';
+ let question=0,a;
+ if(isGraph){
+  const name=names[type],examples=dataset[name].examples;
+  question=questions.get(type)??(Number(sessionStorageSafe('question-'+type))||0);
+  if(!examples[question])question=0;
+  const picker=select(controls,examples.map(e=>e[0]),i=>{
+   questions.set(type,i);
+   sessionStorageSafe('question-'+type,i);
+   draw();
+  },'Select question');
+  picker.selectedIndex=question;
+  a={parts:labels.map((_,i)=>graphSection(name,question,i))};
+  syncExamData(name);
+ }else a=masters[type];
+ [...labels,fullLabel].forEach((label,i)=>button(controls,label,()=>{if(part!==i){part=i;draw()}},i===part));
  const selected=full?[0,1,2,3]:[part];
- main.innerHTML='<div class="paper"><div class="examIntro"><div><small>Template Exam</small><h1>'+names[type]+' · '+(full?'Full Essay':labels[part])+'</h1></div><details><summary>নম্বর কীভাবে হবে?</summary>সঠিক ক্রমে মেলা শব্দ ÷ (টেমপ্লেটের মোট শব্দ + বাড়তি শব্দ) × ১০০। বড়–ছোট অক্ষর, বিরামচিহ্ন ও ফাঁকা ঘরের ডট নম্বরে ধরা হয় না। প্রতিটি ঘরের জন্য আলাদা করে .... দাও। এটি মুখস্থ অনুশীলনের স্কোর, IELTS ব্যান্ড নয়।</details></div><p class="instruction">মনে করে শুধু টেমপ্লেট লেখো। সবুজ ঘরের তথ্যের বদলে <code>....</code> বসাও। পাশাপাশি দুটি ঘর থাকলে <code>.... ....</code> লেখো।</p><div class="total" role="status" tabindex="-1" hidden></div><div class="sheets"></div><div class="submitRow"></div></div>';
+ main.innerHTML='<div class="paper"><div class="examIntro"><div><small>Template Exam</small><h1>'+names[type]+' · '+(full?fullLabel:labels[part])+'</h1></div><details><summary>নম্বর কীভাবে হবে?</summary>সঠিক ক্রমে মেলা শব্দ ÷ (টেমপ্লেটের মোট শব্দ + বাড়তি শব্দ) × ১০০। বড়–ছোট অক্ষর, বিরামচিহ্ন ও ফাঁকা ঘরের ডট নম্বরে ধরা হয় না। প্রতিটি ঘরের জন্য আলাদা করে .... দাও। এটি মুখস্থ অনুশীলনের স্কোর, IELTS ব্যান্ড নয়।</details></div><p class="instruction">মনে করে শুধু টেমপ্লেট লেখো। সবুজ ঘরের তথ্যের বদলে <code>....</code> বসাও। পাশাপাশি দুটি ঘর থাকলে <code>.... ....</code> লেখো।</p><div class="total" role="status" tabindex="-1" hidden></div><div class="sheets"></div><div class="submitRow"></div></div>';
+ if(isGraph){
+  $('.examIntro small').textContent=dataset[names[type]].examples[question][0];
+  $('.instruction').innerHTML='টেমপ্লেটের স্থায়ী শব্দগুলো লেখো। প্রতিটি <mark>[ঘর]</mark> এর জায়গায় <code>....</code> দাও। পরপর দুটি ঘর হলে <code>.... ....</code> লেখো। নমুনা উত্তরে প্রশ্ন অনুযায়ী বাক্য বদলাতে পারে।';
+ }
  const total=$('.total'),sheets=$('.sheets'),actions=$('.submitRow');
  const boxes=[];
  function invalidate(){
   total.hidden=true;
   sheets.querySelectorAll('.feedback').forEach(el=>el.remove());
-  check.textContent=full?'Check full essay':'Check answer';
+  check.textContent=checkLabel;
  }
  for(const index of selected){
-  const section=a.parts[index],id='draft-'+type+'-'+index,key=keyFor(section);
+  const section=a.parts[index],id='draft-'+type+'-'+(isGraph?question+'-':'')+index,key=keyFor(section);
   const box=document.createElement('section');box.className='sheet';
-  box.innerHTML='<div class="sheetHead"><label for="'+id+'">'+labels[index]+'</label><small>'+section.lines.length+' বাক্য · '+(key.match(/\.{4}/g)||[]).length+' ঘর</small></div><textarea id="'+id+'" lang="en" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="3500" placeholder="Write the '+labels[index]+' template here…"></textarea><div class="sheetFoot"><small></small></div>';
+  box.innerHTML='<div class="sheetHead"><label for="'+id+'">'+labels[index]+'</label><small>'+(section.sentenceCount??section.lines.length)+' বাক্য · '+(key.match(/\.{4}/g)||[]).length+' ঘর</small></div><textarea id="'+id+'" lang="en" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="3500" placeholder="Write the '+labels[index]+' template here…"></textarea><div class="sheetFoot"><small></small></div>';
   sheets.append(box);
   const field=box.querySelector('textarea'),foot=box.lastChild;
   field.rows=full?4:8;
@@ -199,9 +245,21 @@ function exam(){
    field.setRangeText((left&&!/\s$/.test(left)?' ':'')+'.... ',field.selectionStart,field.selectionEnd,'end');
    field.focus();field.oninput();
   });
+  if(isGraph){
+   const guide=document.createElement('details');
+   guide.className='graphGuide';
+   guide.innerHTML='<summary>Template ও Sample Answer দেখো</summary><div class="pairs"><div><strong>Template</strong><div class="template" lang="en">'+section.text+'</div></div><div><strong>Sample Answer</strong><div class="sample" lang="en">'+section.sample+'</div></div></div>';
+   if(index===1 && graphLessons[names[type]]){
+    const note=document.createElement('div');
+    note.className='overviewNote';
+    note.innerHTML=overviewHelp(names[type],section.sample);
+    guide.append(note);
+   }
+   box.append(guide);
+  }
   boxes.push({box,field,key,save});
  }
- const check=button(actions,full?'Check full essay':'Check answer',()=>{
+ const check=button(actions,checkLabel,()=>{
   if(!boxes.some(x=>x.field.value.trim())){
    boxes[0].field.setCustomValidity('আগে টেমপ্লেট লিখে নাও।');boxes[0].field.reportValidity();return;
   }

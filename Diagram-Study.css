@@ -1,0 +1,10 @@
+#diagramLesson{background:#fffdf4;border-left:5px solid #f3ba36;overflow-wrap:anywhere;line-height:1.72}
+#diagramLesson summary,#diagramLesson h2{color:#05483e;font-weight:700}
+#diagramLesson h2{font-size:1em;margin:8px 0}
+#diagramLesson .pattern,#diagramLesson .model{margin:9px 0 18px;border-radius:12px;background:white;padding:12px 14px;border:1px dashed #dfa92d}
+#diagramLesson .model{border:1px solid #cfe4dc;border-left:4px solid #08775d}
+#diagramLesson ol{padding-left:1.35em}
+#diagramLesson li,#diagramLesson .adapt{margin-bottom:7px;font-size:.91em}
+#diagramLesson mark{font-size:.92em;font-weight:650;padding:1px 5px;border:1px solid #efc14c;color:#694900;background:#fff3ca;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#diagramLesson mark.choices{background:#eaf1ff;border-color:#a4c4ff;color:#214caa}
+.plain #diagramLesson mark,.plain #diagramLesson b,.plain #final b{background:none;color:inherit;border:none;font-weight:inherit}

@@ -6,6 +6,7 @@ const pages = {
   "Pie Chart": "Pie_chart.html",
   "Process Diagram": "Process_Diagram.html",
   "Compare Graph": "Compare.html",
+  "Graph Exam": "Graph-Exam.html",
   "Task-2": "Task-2.html",
   "Task-2 (New)": "Task-2-New.html"
 };
@@ -21,7 +22,7 @@ if (studio) {
   document.addEventListener('fullscreenchange', syncScreen);
   window.addEventListener('message', async event => {
     if (event.source !== studio.contentWindow) return;
-    if (files.includes(event.data)) studio.src = event.data;
+    if (files.includes(event.data) || (typeof event.data==='string' && /^Graph-Exam\.html#[0-5]-\d+$/.test(event.data))) studio.src = event.data;
     if (event.data === 'toggle-screen') {
       try {
         if (document.fullscreenElement) await document.exitFullscreen();
@@ -91,7 +92,13 @@ if (studio) {
     const button = document.createElement('button');
     button.textContent = name;
     if ((name==='Task-2 (New)' && /Master-(Compare|Learn|Exam)\.html$/.test(location.pathname)) || location.pathname.endsWith('/'+file) || (name==='Task-2' && essays.includes(location.pathname.split('/').pop()))) button.setAttribute('aria-current','page');
-    else button.onclick = () => parent.postMessage(file,'*');
+    else button.onclick = () => {
+      if(file==='Graph-Exam.html' && document.querySelector('#pick')){
+        const graph=Object.keys(pages).indexOf(menu.querySelector('[aria-current]').textContent);
+        return parent.postMessage(file+'#'+graph+'-'+document.querySelector('#pick').selectedIndex,'*');
+      }
+      parent.postMessage(file,'*');
+    };
     menu.append(button);
   }
   const brand=document.querySelector('header .brand'),row=brand.parentElement;
