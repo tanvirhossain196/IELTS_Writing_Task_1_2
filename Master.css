@@ -41,3 +41,62 @@ details{margin:9px 0}summary{color:#12635c;font-weight:bold;cursor:pointer}
 @media(max-width:850px){main{font-size:var(--size,16px);gap:7px}.scroll{padding:0 9px 20px}.bar{padding:7px;font-size:14px}.row{justify-content:center}.brand{display:none}nav{gap:4px;padding:6px}nav button,#controls button,.steps button,select{font-size:12px;padding:7px}nav button{flex:auto}}
 @media(max-width:690px){#mobile{display:flex;gap:5px}main,.board{grid-template-columns:minmax(0,1fr)}body[data-side=A] .right,body[data-side=B] .left{display:none}#controls{padding:5px;gap:4px}.row{padding:5px}#controls select{max-width:48%}.bar select{max-width:47%}}
 @media(max-height:510px){body{height:auto;min-height:100dvh}main{flex:none;height:85dvh}header{position:static!important}}
+nav button:nth-last-child(2){margin-left:0}
+nav button.tool{background:#e9f1f6;color:#254868}
+nav button.tool:first-of-type,nav button:nth-child(5){margin-left:auto}
+nav button.exam{color:white;background:#244a70}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #d99324;outline-offset:2px}
+button:disabled{opacity:.65;cursor:default}
+.paper{max-width:1080px;margin:auto;padding-bottom:24px}
+.examIntro,.sheetHead,.sheetFoot,.submitRow,.total{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.examIntro{background:#163950;color:white;padding:15px 22px;border-radius:14px}
+.examIntro small,.examIntro summary{color:#9eebda}
+.examIntro h1{margin:0;font-size:1.2em;line-height:1.4}
+.examIntro details[open]{flex-basis:100%;font-size:.9em}
+.instruction{font-size:.94em;margin:12px 4px}
+code{background:#dae6ed;border-radius:5px;letter-spacing:2px;padding:1px 5px;color:#16344b}
+.sheet,.total{background:white;border-radius:14px;padding:18px;margin:0 0 14px}
+.sheetHead label{font-weight:700;color:#154368}
+textarea{display:block;resize:vertical;width:100%;background:#f9fbfe;border:1px solid #b9cddd;color:#123550;border-radius:10px;margin:10px 0;font:inherit;line-height:1.65;padding:14px}
+.sheetFoot button,.submitRow button,.quiz button{color:#19496a;background:#dfedf4}
+.submitRow{justify-content:start}
+.submitRow button.primary{background:#087269;color:#fff;padding:12px 24px}
+.total[hidden]{display:none}
+.total{justify-content:start;gap:22px;background:#fff;box-shadow:0 3px 12px #1539550c;outline:none}
+.percent{font-size:1.8em;font-weight:750;color:#00665c;background:#e7f8f4;padding:12px 18px;border-radius:12px}
+.legend{margin-top:8px;font-size:.85em}
+.feedback{margin-top:14px;padding-top:12px;border-top:1px solid #deeaee}
+.metrics strong{margin-right:10px;color:#075d57}
+.diff{margin:10px 0;line-height:2.1;overflow-wrap:anywhere}
+.diff span:not(.ok){padding:3px 4px;background:#fff4ea;border-radius:4px}
+.ok{color:#08624d}
+del,.retry{color:#ac253b;background:#ffe8ec}
+ins{color:#173e88;background:#e0ebff;text-decoration:none;font-weight:700}
+.lesson .card{margin-bottom:12px}
+.lesson h2{margin:0 0 10px;background:none;padding:0;color:#153955}
+.lesson p{margin:.55em 0}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs>div{padding:13px;background:#f2f6f9;border-radius:10px;border-left:4px solid var(--tone)}
+.pairs strong{color:var(--tone);font-size:.88em}
+.pairs mark{background:#d3f2e9}
+.rule,.quiz{padding:13px;background:#f3f7fa;border-radius:8px;margin:10px 0}
+.rule span{background:#e0e9fa;color:#234e91;font-weight:650;font-size:.85em;padding:3px 7px;border-radius:6px}
+.rule div{margin:6px 0}
+.rule p{font-size:.93em;color:#405a70}
+.quiz button{margin:5px}
+@media(max-width:800px){.pairs{grid-template-columns:1fr}.sheet,.examIntro,.total{padding:12px}.examIntro details{margin:0}.sheetHead,.sheetFoot,.total{gap:5px}nav button:nth-child(5){margin:0}nav{gap:3px}#controls{justify-content:center}#controls button{flex:auto}.sheetFoot button{font-size:13px}.percent{font-size:1.4em}}
+.percent small{font-size:14px}
+.jump{display:flex;gap:6px;flex-wrap:wrap}
+.jump button{background:#ebf1f8;color:#1e466b}
+.total{gap:12px}
+.total .legend{display:flex;gap:10px;flex-wrap:wrap}
+.grammar[hidden],.patterns[hidden]{display:none}
+.sheet textarea{max-height:42dvh}
+@media(max-width:690px){
+ nav[aria-label="Task 2 New"] button{margin:0;padding:7px 5px;line-height:1.25;white-space:nowrap}
+ nav[aria-label="Task 2 New"] button.tool{flex:1 1 auto}
+ #controls button{font-size:12px;padding-inline:5px}
+ .paper .instruction{font-size:14px}
+ .examIntro{gap:4px}
+ .examIntro h1{font-size:1.05em}
+}

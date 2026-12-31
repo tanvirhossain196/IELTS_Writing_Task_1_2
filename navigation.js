@@ -12,7 +12,7 @@ const pages = {
 
 const studio = document.getElementById('studio');
 const essays = ["Task-2.html", "Task-2-Discussion.html", "Task-2-Advantages.html", "Task-2-Problem.html", "Compare-Essays.html"];
-const files = [...Object.values(pages),...essays.slice(1),'Master-Compare.html','Master-Learn.html'];
+const files = [...Object.values(pages),...essays.slice(1),'Master-Compare.html','Master-Learn.html','Master-Exam.html'];
 if (studio) {
   function syncScreen() {
     studio.contentWindow.postMessage({fullscreen: !!document.fullscreenElement}, '*');
@@ -90,7 +90,7 @@ if (studio) {
   for (const [name,file] of Object.entries(pages)) {
     const button = document.createElement('button');
     button.textContent = name;
-    if ((name==='Task-2 (New)' && /Master-(Compare|Learn)\.html$/.test(location.pathname)) || location.pathname.endsWith('/'+file) || (name==='Task-2' && essays.includes(location.pathname.split('/').pop()))) button.setAttribute('aria-current','page');
+    if ((name==='Task-2 (New)' && /Master-(Compare|Learn|Exam)\.html$/.test(location.pathname)) || location.pathname.endsWith('/'+file) || (name==='Task-2' && essays.includes(location.pathname.split('/').pop()))) button.setAttribute('aria-current','page');
     else button.onclick = () => parent.postMessage(file,'*');
     menu.append(button);
   }
