@@ -80,13 +80,13 @@ function compare(){
 function learn(a){
  const p=a.parts[part],keys=cues[type][part].split('|');
  const toggle=button(controls,hints?'ইংরেজি ঢাকো':'শুরুর শব্দ দেখাও',()=>{hints=!hints;draw()});toggle.className='end';
- main.innerHTML='<div class="lesson"><div class="guide">'+clues[part]+'</div><div class="card"><strong>'+names[type]+' · '+a.parts.map(p=>p.lines.length).join(' → ')+'</strong><div>'+p.summary+'</div><p>বাংলা সংকেত দেখে পুরো বাক্য বলো। তারপর লাইন খুলে মিলিয়ে নাও। শেষে সব বন্ধ করে ক্রমটা আবার বলো।</p><details><summary>খালি টেমপ্লেট দেখো</summary><div class="template">'+p.text+'</div></details></div>'+p.lines.map((l,i)=>{
+ main.innerHTML='<div class="lesson"><div class="guide"><strong>'+names[type]+' · '+labels[part]+'</strong><br>'+notes[4*type+part][0]+'</div><div class="card"><strong>'+names[type]+' · '+a.parts.map(p=>p.lines.length).join(' → ')+'</strong><div>'+p.summary+'</div><p>বাংলা সংকেত দেখে পুরো বাক্য বলো। তারপর লাইন খুলে মিলিয়ে নাও। শেষে সব বন্ধ করে ক্রমটা আবার বলো।</p><details><summary>খালি টেমপ্লেট দেখো</summary><div class="template">'+p.text+'</div></details></div>'+p.lines.map((l,i)=>{
  const lead=l.text.split('<mark>')[0].trim().split(/\s+/).slice(0,6).join(' ');
  return '<article><details><summary>'+(i+1)+'. '+keys[i]+(hints?'<small>'+lead+' …</small>':'')+'</summary>'+answer(l,i)+'</details></article>';
  }).join('')+'</div>';
  const lesson=$('.lesson');
  if(!hints)lesson.querySelector('.guide').hidden=true;
- lesson.querySelector('.guide').after(similarity());
+ lesson.querySelector('.card').after(similarity());
  const formHelp=grammar(a);
  if(!hints)formHelp.hidden=true;
  lesson.querySelector('.card').after(formHelp);
@@ -272,29 +272,155 @@ const routines=[
  'সবগুলোতে In conclusion একবার লিখে রাখো। এরপর প্রথম তিনটিতে although বসাও। চতুর্থটিতে কারণ দুটো দিয়ে শুরু করে সমাধান ও সতর্কতায় শেষ করো।'
 ];
 function similarity(){
- const box=document.createElement('section');box.className='card patterns';
- box.innerHTML='<h2>একসঙ্গে পড়ো · '+labels[part]+'</h2><div class="pairs">'+hooks[part].map((text,i)=>{
+ const box=document.createElement('details');box.className='card patterns';
+ box.innerHTML='<summary>অন্য তিনটির সঙ্গে মিলিয়ে পড়ো · '+labels[part]+'</summary><p>'+clues[part]+'</p><div class="pairs">'+hooks[part].map((_,k)=>{
+ const i=(type+k)%4,text=hooks[part][i];
  const cue=text.replace(/^(In recent years,|Admittedly,|Despite these|On the (?:one|other) hand,|In conclusion,)/,'<mark>$1</mark>');
  return '<div style="--tone:'+colors[i]+'"><strong>'+names[i]+'</strong><div lang="en">'+cue+'</div></div>';
  }).join('')+'</div><p>'+routines[part]+'</p>';
  if(!hints)box.hidden=true;
  return box;
 }
-const tests=[
- ['debate about ___ plastic bags','ban','banning','banning','about-এর পর কাজের নাম, তাই V-ing।'],
- ['common for students to ___ abroad','study','studying','study','এখানে to + base verb।'],
- ['Costs rose because of ___.','higher fees','fees increased','higher fees','because of-এর পর noun phrase। পূর্ণ বাক্য হলে because fees increased বলবে।'],
- ['This helps them ___ better.','performing','perform','perform','এই ছকে helps + object + base verb।'],
- ['Living alone may ___ students.','affect','affects','affect','may-এর পর base verb বসে।'],
- ['___ abroad has a few drawbacks.','Study','Studying','Studying','কাজটি subject হিসেবে আছে। তাই studying abroad।'],
- ['I believe that ___.','a later start','children need time to play','children need time to play','that-এর পরে এখানে subject ও verb দুটোই দরকার।'],
- ['The policy can lead to ___.','lower costs','reduce costs','lower costs','lead to-এর পরে ফলের নাম আসে। এখানে to preposition।']
+const notes=[
+ [
+  "প্লাস্টিক ব্যাগ নিষিদ্ধ করা নিয়ে বিতর্ক → কারা প্রভাবিত → নিজের মত ও দুই কারণ।",
+  "debate about-এর পর কাজের নাম, তাই banning। Although দিয়ে ব্যাগের সুবিধা মেনে নিয়ে I completely agree দিয়ে নিজের মত দাও।",
+  "banning",
+  "ban",
+  "about-এর পর এখানে V-ing বসে।"
+ ],
+ [
+  "বিপক্ষের দুটি উদ্বেগ ধরো। ব্যাগ সহজে পাওয়া যায় আর বিকল্প কিনতে বেশি খরচ হয়। শেষে প্রতিকার বলো।",
+  "The first point আর Another concern দিয়ে যুক্তি সাজাও। However-এর পর if governments লিখলে দুটি কাজ offer ও phase out হবে।",
+  "offer",
+  "offers",
+  "governments বহুবচন, তাই offer।"
+ ],
+ [
+  "নিজের দুই কারণের জন্য সমুদ্র আর শহর মনে রাখো। আগে সামুদ্রিক প্রাণীর ক্ষতি, পরে ড্রেন বন্ধ হয়ে বন্যা।",
+  "Despite these concerns দিয়ে নিজের মতে ফেরো। Firstly-এর পর ব্যাখ্যা ও উদাহরণ, Secondly-এর পর When দিয়ে পরিস্থিতি, তারপর As a result।",
+  "pass",
+  "passes",
+  "cannot-এর পর base verb লাগে।"
+ ],
+ [
+  "বেশি খরচ ও সুবিধা হারানো মেনে নিয়েও নিষেধাজ্ঞার পক্ষে থাকো। শেষে বর্জ্য ও বন্যা কমার কথা বলো।",
+  "দুটি উদ্বেগ একসঙ্গে বলে are fair concerns। তারপর I still believe that। This helps-এর পরে reduce আর prevent একই রূপে রাখো।",
+  "prevent",
+  "prevents",
+  "reduce-এর সঙ্গে একই রূপে prevent বসে।"
+ ],
+ [
+  "স্কুল শুরু হবে খুব ছোট বয়সে, নাকি সাত বছর বয়সে? প্রথম বাক্যে দুই মত, দ্বিতীয় বাক্যে তোমার পছন্দ ও কারণ দাও।",
+  "whether … or whether দিয়ে দুটো মত বলো। While দিয়ে আগে শুরুর সুবিধা মেনে নিয়ে I believe that-এর পরে সাত বছর বেছে নেওয়ার কারণ বলো।",
+  "start",
+  "starting",
+  "whether-এর পরে পূর্ণ বক্তব্য আছে। should-এর পরে base verb লাগে।"
+ ],
+ [
+  "আগে স্কুল শুরুর পক্ষে বলো। পড়া ও সংখ্যা শেখা → চার বছরের শিশুর উদাহরণ → পড়ার চাপের সীমাবদ্ধতা।",
+  "On the one hand দিয়ে প্রথম পক্ষ ধরো। support-এর পরে starting, কিন্তু helps them-এর পরে perform। However দিয়ে সীমাবদ্ধতা বলো।",
+  "starting",
+  "start",
+  "support-এর object হিসেবে কাজের নাম, তাই starting।"
+ ],
+ [
+  "এবার সাত বছরে শুরুর পক্ষে বলো। খেলার সময় → পড়ার প্রস্তুতি → ফিনল্যান্ডের উদাহরণ → শেখার আনন্দ।",
+  "On the other hand দিয়ে পক্ষ বদলাও। In practice, when দিয়ে বাস্তব অভিজ্ঞতা বলো। Finland-এর পর where দিয়ে সেখানকার উদাহরণ দাও।",
+  "where",
+  "when",
+  "Finland জায়গার নাম। সেখানে কী ঘটে বোঝাতে where।"
+ ],
+ [
+  "আগে শুরুর সুবিধা মেনে নাও। তারপর দেরিতে শুরু করলে শেখার আগ্রহ কীভাবে টেকে বলো।",
+  "although-এর পরে প্রথম পক্ষের সুবিধা, I still believe that-এর পরে নিজের মত। Since দিয়ে কারণ আর better for দিয়ে কাদের লাভ বোঝাও।",
+  "teaches",
+  "teach",
+  "starting early একটি কাজ, তাই teaches।"
+ ],
+ [
+  "বিদেশে পড়ার প্রবণতা → খরচ ও বাড়ির জন্য মন খারাপ → শিক্ষা আর চাকরির সুযোগ কেন বেশি গুরুত্বপূর্ণ।",
+  "common for-এর পর কারা, তারপর to + base verb। such as-এর পরে দুটি অসুবিধার নাম দাও। outweigh them-এ them হলো অসুবিধাগুলো।",
+  "study",
+  "studying",
+  "for young people to-এর পরে মূল ক্রিয়া study।"
+ ],
+ [
+  "প্রথম অসুবিধা খরচ, দ্বিতীয়টি একাকিত্ব। শেষে বৃত্তি ও বিশ্ববিদ্যালয়ের সহায়তা দিয়ে দুটি অসুবিধা কমাও।",
+  "Introduction-এ to study ছিল। এখন পড়তে যাওয়াটাই subject, তাই studying abroad has। may-এর পরে affect বসে।",
+  "affect",
+  "affects",
+  "may-এর পর base verb লাগে।"
+ ],
+ [
+  "প্রথম লাভ ভালো শিক্ষা, যার উদাহরণ বিদেশের ল্যাবে প্রশিক্ষণ। দ্বিতীয় লাভ ভাষা ও সংস্কৃতি শেখা।",
+  "Despite these drawbacks দিয়ে সুবিধায় ফেরো। প্রথম সুবিধায় which means দিয়ে ফল বোঝাও। দ্বিতীয়টির পরে When দিয়ে পরিস্থিতি দেখাও।",
+  "helps",
+  "help",
+  "living in another country একটিই কাজ, তাই helps।"
+ ],
+ [
+  "খরচ আর একাকিত্বের পরেও লাভ বেশি কেন বলো। যোগ্যতা ও জীবনদক্ষতা শিক্ষার্থী আর দেশের কী কাজে লাগে তা দিয়ে শেষ করো।",
+  "can lead to-এর পরে ফলের নাম দাও। It helps young people-এর পরে gain ও build পাশাপাশি বসবে।",
+  "build",
+  "building",
+  "gain-এর সঙ্গে একই রূপে build বসে।"
+ ],
+ [
+  "সমুদ্রে প্লাস্টিক দূষণ → ক্ষতিগ্রস্ত প্রাণী ও মানুষ → দুটি কারণ → দুটি সমাধান।",
+  "affecting-এর পরে ক্ষতিগ্রস্তদের নাম। because of দিয়ে কারণের নাম, through দিয়ে সমাধানের নাম বলো।",
+  "has",
+  "have",
+  "subject হলো pollution। কাছের oceans দেখে have বসিও না।"
+ ],
+ [
+  "প্রথম কারণ সস্তা প্লাস্টিকের ব্যাপক ব্যবহার। দ্বিতীয় কারণ বর্জ্য সংগ্রহের ঘাটতি। নদী থেকে সাগরে যাওয়ার পথ বোঝাও।",
+  "The first cause is that-এর পরে সম্পূর্ণ বক্তব্য দাও। because দিয়ে কারণ ও so দিয়ে ফল জোড়ো। দ্বিতীয় কারণের পরে When দিয়ে ঘটনা বোঝাও।",
+  "are",
+  "is",
+  "two main causes বহুবচন।"
+ ],
+ [
+  "সরকার প্লাস্টিকের ব্যবহার কমাবে, স্থানীয় কর্তৃপক্ষ সংগ্রহ ও পুনর্ব্যবহার উন্নত করবে।",
+  "Fortunately দিয়ে সমাধানে যাও। for governments to ban এবং for local councils to improve একই ছক। so that দিয়ে উদ্দেশ্য দাও।",
+  "ban",
+  "banning",
+  "for + কর্তা + to + base verb। এখানে ban হবে।"
+ ],
+ [
+  "দুই কারণ ফিরিয়ে আনো। ব্যবস্থা নিলে কার উপকার হবে বলো। ব্যবস্থা না নিলে কী হবে, সেই সতর্কতায় শেষ করো।",
+  "is mainly caused by-এর পরে কারণ দাও। if অংশে present simple, ফলে will + base verb। Without such action দিয়ে ঝুঁকি বলো।",
+  "get",
+  "gets",
+  "is likely to-এর পরে base verb লাগে।"
+ ]
 ];
+
+function lessonQuestions(p,note){
+ const [, ,correct,other,why]=note;
+ const text=p.lines.map(line=>{
+  const holder=document.createElement('div');
+  holder.innerHTML=line.text;
+  return holder.textContent;
+ });
+ const word=new RegExp('\\b'+correct+'\\b');
+ const source=text.find(line=>word.test(line));
+ const tests=[];
+ if(source)tests.push([source.replace(word,'___'),correct,other,why]);
+ const jobs=cues[type][part].split('|');
+ text.forEach((sentence,i)=>{
+  const next=(i+1)%text.length;
+  const lead=s=>s.split(/\s+/).slice(0,6).join(' ');
+  tests.push(['টেমপ্লেটের '+(i+1)+' নম্বর বাক্য কীভাবে শুরু হবে? '+jobs[i],lead(sentence),lead(text[next]),sentence+' — '+p.lines[i].bn]);
+ });
+ return tests;
+}
 function grammar(a){
  const box=document.createElement('section');box.className='card grammar';
  const p=a.parts[part],slots=[...p.text.matchAll(/<mark>(.*?)<\/mark>/g)];
  const values=p.lines.flatMap(l=>[...l.text.matchAll(/<mark>(.*?)<\/mark>/g)].map(m=>m[1]));
- box.innerHTML='<h2>কোন ঘরে কী বসবে?</h2><p>ঘরের আগের শব্দটা আগে পড়ো। <b>about + V-ing</b> দিয়ে কাজের নাম বলো। <b>for someone to + base verb</b> দিয়ে কে কী করবে বলো। <b>because</b> এর পরে কারণটা বাক্যে বলো, <b>because of</b> এর পরে কারণের নাম দাও।</p><details class="slots"><summary>'+names[type]+' · '+labels[part]+' · '+slots.length+'টি ঘরের ব্যাখ্যা</summary></details><details class="quick"><summary>ছোট পরীক্ষা · সঠিক রূপ বেছে নাও</summary></details>';
+ const note=notes[4*type+part],tests=lessonQuestions(p,note);
+ box.innerHTML='<h2>'+names[type]+' · '+labels[part]+'</h2><p>'+note[1]+'</p><details class="slots"><summary>'+names[type]+' · '+labels[part]+' · '+slots.length+'টি ঘরের ব্যাখ্যা</summary></details><details class="quick"><summary>ছোট পরীক্ষা · '+names[type]+' · '+labels[part]+' · '+tests.length+'টি প্রশ্ন</summary></details>';
  slots.forEach((match,k)=>{
   const block=document.createElement('div');block.className='rule';
   const [kind,why]=rules[forms[type][part][k]]||['উদাহরণ','আগের শব্দের সঙ্গে মিলিয়ে লেখো।'];
@@ -307,12 +433,13 @@ function grammar(a){
  function question(){
   quiz.querySelector('.quiz')?.remove();
   const area=document.createElement('div');area.className='quiz';
-  const [sentence,a,b,right,why]=tests[q];
-  area.innerHTML='<small>'+(q+1)+' / '+tests.length+'</small><strong lang="en">'+sentence+'</strong><div class="steps"></div><div role="status"></div>';
+  const [sentence,right,wrong,why]=tests[q];
+  const [a,b]=Math.random()<.5?[right,wrong]:[wrong,right];
+  area.innerHTML='<small>'+(q+1)+' / '+tests.length+'</small><strong>'+sentence+'</strong><div class="steps"></div><div role="status"></div>';
   quiz.append(area);
   for(const option of [a,b])button(area.querySelector('.steps'),option,()=>{
    const status=area.lastChild;
-   status.textContent=option===right?'ঠিক হয়েছে। '+why:'আরেকবার চেষ্টা করো। '+why;
+   status.textContent=option===right?'ঠিক হয়েছে। '+why:'আবার চেষ্টা করো। '+(q===0?'ঘরের আগের শব্দটা দেখো।':'বাক্যটি কী কাজ করছে খেয়াল করো।');
    status.className=option===right?'hint':'retry';
    if(option===right){
     area.querySelectorAll('button').forEach(b=>b.disabled=true);
